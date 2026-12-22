@@ -14,7 +14,11 @@ func _ready() -> void:
 	for btn in btn_container.get_children():
 		if btn is Button:
 			btn.button_down.connect(_on_elt_button_down.bind(btn.text))
-	pass # Replace with function body.
+	
+	# Only allow picking one object at a time, topmost
+	get_viewport().physics_object_picking_sort = true
+	get_viewport().physics_object_picking_first_only = true
+
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
