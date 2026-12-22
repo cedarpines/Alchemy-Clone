@@ -1,0 +1,296 @@
+[gd_scene format=3 uid="uid://1ns8efrx23wa"]
+
+[ext_resource type="Texture2D" uid="uid://byyy4wfh0k872" path="res://assets/sprites/air.png" id="1_1bvp3"]
+[ext_resource type="Script" uid="uid://ca48rxnxxioer" path="res://main.gd" id="1_lquwl"]
+[ext_resource type="Texture2D" uid="uid://c1vp3aw0f4nn" path="res://assets/sprites/earth.png" id="2_lquwl"]
+[ext_resource type="Texture2D" uid="uid://tkv6s485jm0j" path="res://assets/sprites/fire.png" id="3_7mycd"]
+[ext_resource type="Texture2D" uid="uid://b0mae8b3r55wj" path="res://assets/sprites/water.png" id="4_272bh"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1bvp3"]
+bg_color = Color(0.7411303, 0.6348997, 0.64564055, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lquwl"]
+bg_color = Color(0.69365066, 0.5801723, 0.5917729, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5vw27"]
+bg_color = Color(0.69365066, 0.5801723, 0.5917729, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lquwl"]
+size = Vector2(912, 648)
+
+[node name="Background" type="Control" unique_id=596185094]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_lquwl")
+
+[node name="Wallpaper" type="ColorRect" parent="." unique_id=412683973]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 649.0
+mouse_filter = 2
+color = Color(0.825057, 0.7423721, 0.7472539, 1)
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1101432367]
+layout_mode = 0
+offset_left = 912.0
+offset_right = 1152.0
+offset_bottom = 650.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1bvp3")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer" unique_id=607260075]
+custom_minimum_size = Vector2(240, 650)
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Alphabet" type="ScrollContainer" parent="PanelContainer/HBoxContainer" unique_id=1500058294]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="Index" type="VBoxContainer" parent="PanelContainer/HBoxContainer/Alphabet" unique_id=1659755118]
+custom_minimum_size = Vector2(30, 650)
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="A" type="Button" parent="PanelContainer/HBoxContainer/Alphabet/Index" unique_id=1334559541]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24313726, 0.18039216, 0.1882353, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_lquwl")
+text = "A"
+
+[node name="B" type="Button" parent="PanelContainer/HBoxContainer/Alphabet/Index" unique_id=1396185245]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24313726, 0.18039216, 0.1882353, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_lquwl")
+text = "B"
+
+[node name="C" type="Button" parent="PanelContainer/HBoxContainer/Alphabet/Index" unique_id=569946186]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24313726, 0.18039216, 0.1882353, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_lquwl")
+text = "C"
+
+[node name="D" type="Button" parent="PanelContainer/HBoxContainer/Alphabet/Index" unique_id=2110571466]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24313726, 0.18039216, 0.1882353, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_lquwl")
+text = "D"
+
+[node name="E" type="Button" parent="PanelContainer/HBoxContainer/Alphabet/Index" unique_id=525455997]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24313726, 0.18039216, 0.1882353, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_lquwl")
+text = "E"
+
+[node name="F" type="Button" parent="PanelContainer/HBoxContainer/Alphabet/Index" unique_id=1576240067]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24313726, 0.18039216, 0.1882353, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_lquwl")
+text = "F"
+
+[node name="G" type="Button" parent="PanelContainer/HBoxContainer/Alphabet/Index" unique_id=180113165]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24313726, 0.18039216, 0.1882353, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_lquwl")
+text = "G"
+
+[node name="H" type="Button" parent="PanelContainer/HBoxContainer/Alphabet/Index" unique_id=162309589]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24313726, 0.18039216, 0.1882353, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_lquwl")
+text = "H"
+
+[node name="I" type="Button" parent="PanelContainer/HBoxContainer/Alphabet/Index" unique_id=1778018505]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24313726, 0.18039216, 0.1882353, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_lquwl")
+text = "I"
+
+[node name="J" type="Button" parent="PanelContainer/HBoxContainer/Alphabet/Index" unique_id=1320878260]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24313726, 0.18039216, 0.1882353, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_lquwl")
+text = "J"
+
+[node name="K" type="Button" parent="PanelContainer/HBoxContainer/Alphabet/Index" unique_id=1183857134]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24313726, 0.18039216, 0.1882353, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_lquwl")
+text = "K"
+
+[node name="L" type="Button" parent="PanelContainer/HBoxContainer/Alphabet/Index" unique_id=383593296]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24313726, 0.18039216, 0.1882353, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_lquwl")
+text = "L"
+
+[node name="M" type="Button" parent="PanelContainer/HBoxContainer/Alphabet/Index" unique_id=1231744244]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24313726, 0.18039216, 0.1882353, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_lquwl")
+text = "M"
+
+[node name="N" type="Button" parent="PanelContainer/HBoxContainer/Alphabet/Index" unique_id=798300898]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24313726, 0.18039216, 0.1882353, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_lquwl")
+text = "N"
+
+[node name="O" type="Button" parent="PanelContainer/HBoxContainer/Alphabet/Index" unique_id=816434132]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24313726, 0.18039216, 0.1882353, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_lquwl")
+text = "O"
+
+[node name="P" type="Button" parent="PanelContainer/HBoxContainer/Alphabet/Index" unique_id=1973644110]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24313726, 0.18039216, 0.1882353, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_lquwl")
+text = "P"
+
+[node name="Q" type="Button" parent="PanelContainer/HBoxContainer/Alphabet/Index" unique_id=654860749]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24313726, 0.18039216, 0.1882353, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_lquwl")
+text = "Q"
+
+[node name="R" type="Button" parent="PanelContainer/HBoxContainer/Alphabet/Index" unique_id=1883273798]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24313726, 0.18039216, 0.1882353, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_lquwl")
+text = "R"
+
+[node name="S" type="Button" parent="PanelContainer/HBoxContainer/Alphabet/Index" unique_id=1320040767]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24313726, 0.18039216, 0.1882353, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_lquwl")
+text = "S"
+
+[node name="T" type="Button" parent="PanelContainer/HBoxContainer/Alphabet/Index" unique_id=906870577]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24313726, 0.18039216, 0.1882353, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_lquwl")
+text = "T"
+
+[node name="U" type="Button" parent="PanelContainer/HBoxContainer/Alphabet/Index" unique_id=1386082150]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24313726, 0.18039216, 0.1882353, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_lquwl")
+text = "U"
+
+[node name="V" type="Button" parent="PanelContainer/HBoxContainer/Alphabet/Index" unique_id=461571536]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24313726, 0.18039216, 0.1882353, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_lquwl")
+text = "V"
+
+[node name="W" type="Button" parent="PanelContainer/HBoxContainer/Alphabet/Index" unique_id=37103084]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24313726, 0.18039216, 0.1882353, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_lquwl")
+text = "W"
+
+[node name="X" type="Button" parent="PanelContainer/HBoxContainer/Alphabet/Index" unique_id=1182176132]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24313726, 0.18039216, 0.1882353, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_lquwl")
+text = "X"
+
+[node name="Y" type="Button" parent="PanelContainer/HBoxContainer/Alphabet/Index" unique_id=381267522]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24313726, 0.18039216, 0.1882353, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_lquwl")
+text = "Y"
+
+[node name="Z" type="Button" parent="PanelContainer/HBoxContainer/Alphabet/Index" unique_id=339204493]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24313726, 0.18039216, 0.1882353, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_lquwl")
+text = "Z"
+
+[node name="Elements" type="ScrollContainer" parent="PanelContainer/HBoxContainer" unique_id=1731337803]
+custom_minimum_size = Vector2(210, 0)
+layout_mode = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/HBoxContainer/Elements" unique_id=1240247386]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="Air_Btn" type="Button" parent="PanelContainer/HBoxContainer/Elements/VBoxContainer" unique_id=1905603266]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24496546, 0.18225086, 0.18916613, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_5vw27")
+action_mode = 0
+keep_pressed_outside = true
+text = "Air"
+icon = ExtResource("1_1bvp3")
+alignment = 0
+
+[node name="Earth_Btn" type="Button" parent="PanelContainer/HBoxContainer/Elements/VBoxContainer" unique_id=113769499]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24496546, 0.18225086, 0.18916613, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_5vw27")
+text = "Earth"
+icon = ExtResource("2_lquwl")
+alignment = 0
+
+[node name="Fire_Btn" type="Button" parent="PanelContainer/HBoxContainer/Elements/VBoxContainer" unique_id=661649968]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24496546, 0.18225086, 0.18916613, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_5vw27")
+text = "Fire"
+icon = ExtResource("3_7mycd")
+alignment = 0
+
+[node name="Water_Btn" type="Button" parent="PanelContainer/HBoxContainer/Elements/VBoxContainer" unique_id=810820265]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24496546, 0.18225086, 0.18916613, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_5vw27")
+text = "Water"
+icon = ExtResource("4_272bh")
+alignment = 0
+
+[node name="CombineArea" type="Area2D" parent="." unique_id=1495929575]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CombineArea" unique_id=517264018]
+position = Vector2(456, 324)
+shape = SubResource("RectangleShape2D_lquwl")

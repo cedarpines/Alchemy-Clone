@@ -17,4 +17,5 @@ shape = SubResource("CircleShape2D_7mycd")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1552327996]
 texture = ExtResource("2_tx7r8")
 
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
 [connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]

@@ -28,26 +28,38 @@ func _process(delta: float) -> void:
 func _input(event):
 	pass
 
+
+## Create a new elt instance w/ type, connect signals, follow mouse
 func spawn_elt(t: String) -> void:
 	var elt = element_scn.instantiate()
 	elt.type = t
 	elt.released.connect(_on_elt_released)
 	elt.grabbed.connect(_on_elt_grabbed)
+	elt.combined.connect(_on_elt_combine)
 	add_child(elt)
 	elt.global_position = get_global_mouse_position()
 	elt.dragging = true
+
 
 ## Spawn an element corresponding to the button pressed
 func _on_elt_button_down(t: String) -> void:
 	spawn_elt(t.to_lower())
 
+
 ## Force elt to drop only when in combine area
 func _on_elt_released(elt: Element) -> void:
 	if elt.area.overlaps_area(combine_area):
 		elt.dragging = false
-	pass
+		current_elt = elt
 
 
+## Draws element being dragged on top
 func _on_elt_grabbed(elt: Element) -> void:
 	current_elt = elt
 	current_elt.move_to_front()
+
+
+## Acts on combination
+func _on_elt_combine(top_elt: Element, bot_elt: Element):
+	var type1 = top_elt.type
+	var type2 = bot_elt.type
