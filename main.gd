@@ -1,0 +1,49 @@
+extends Control
+
+const element_scn = preload("res://element.tscn")
+
+@onready var combine_area = $CombineArea
+@onready var btn_container = $PanelContainer/HBoxContainer/Elements/VBoxContainer
+
+var mouse_in_combine_area
+var current_elt: Element
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	# Connect buttons to button pressed signal with text parameter
+	for btn in btn_container.get_children():
+		if btn is Button:
+			btn.button_down.connect(_on_elt_button_down.bind(btn.text))
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+
+func _input(event):
+	pass
+
+func spawn_elt(t: String) -> void:
+	var elt = element_scn.instantiate()
+	elt.type = t
+	elt.released.connect(_on_elt_released)
+	elt.grabbed.connect(_on_elt_grabbed)
+	add_child(elt)
+	elt.global_position = get_global_mouse_position()
+	elt.dragging = true
+
+## Spawn an element corresponding to the button pressed
+func _on_elt_button_down(t: String) -> void:
+	spawn_elt(t.to_lower())
+
+## Force elt to drop only when in combine area
+func _on_elt_released(elt: Element) -> void:
+	if elt.area.overlaps_area(combine_area):
+		elt.dragging = false
+	pass
+
+
+func _on_elt_grabbed(elt: Element) -> void:
+	current_elt = elt
+	current_elt.move_to_front()

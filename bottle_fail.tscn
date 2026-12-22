@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://hj0n15p6214y"]
+
+[ext_resource type="Texture2D" uid="uid://bxjaa758clrh2" path="res://assets/bottle_back.png" id="1_h2yge"]
+[ext_resource type="Texture2D" uid="uid://mdu33fb3us27" path="res://assets/bottle_front.png" id="2_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://d1m8qb7bxn4on" path="res://assets/drop.png" id="3_lquwl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h2yge"]
+size = Vector2(1153, 92)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_7mycd"]
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_h2yge"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_272bh"]
+particle_flag_disable_z = true
+angle_min = -151.09999
+angle_max = 166.80002
+direction = Vector3(0, 1, 0)
+spread = 10.0
+initial_velocity_min = 50.0
+initial_velocity_max = 200.0
+gravity = Vector3(0, 98, 0)
+collision_mode = 1
+collision_friction = 0.11
+collision_bounce = 0.1
+
+[node name="Main" type="Node2D" unique_id=2118277734]
+
+[node name="Background" type="ColorRect" parent="." unique_id=258694664]
+offset_right = 1152.0
+offset_bottom = 647.0
+color = Color(0.5435084, 0.16718253, 0.522745, 1)
+metadata/_edit_lock_ = true
+
+[node name="Surface" type="Area2D" parent="Background" unique_id=560823445]
+
+[node name="Color" type="ColorRect" parent="Background/Surface" unique_id=347387306]
+offset_top = 350.0
+offset_right = 1153.0
+offset_bottom = 648.0
+color = Color(0.4494961, 0.12462253, 0.3101409, 1)
+metadata/_edit_lock_ = true
+
+[node name="Collider" type="CollisionShape2D" parent="Background/Surface" unique_id=1826747811]
+position = Vector2(575.5, 601)
+shape = SubResource("RectangleShape2D_h2yge")
+
+[node name="Bottle" type="StaticBody2D" parent="." unique_id=1798931988]
+physics_material_override = SubResource("PhysicsMaterial_7mycd")
+
+[node name="BottleBack" type="Sprite2D" parent="Bottle" unique_id=632403165]
+position = Vector2(573, 373)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_h2yge")
+
+[node name="BottleFront" type="Sprite2D" parent="Bottle" unique_id=1660191110]
+z_index = 1
+position = Vector2(573, 373)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_1bvp3")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Bottle" unique_id=1892236175]
+build_mode = 1
+polygon = PackedVector2Array(529, 234, 529, 313, 510, 322, 490, 336, 474, 354, 461, 375, 453, 393, 448, 416, 449, 442, 453, 463, 462, 484, 474, 503, 486, 517, 499, 527, 511, 535, 525, 542, 539, 547, 557, 551, 572, 553, 587, 552, 603, 550, 619, 544, 635, 537, 651, 526, 664, 515, 676, 500, 685, 484, 692, 466, 696, 446, 697, 424, 694, 400, 687, 381, 676, 361, 665, 348, 650, 334, 633, 323, 617, 315, 617, 233)
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="Bottle" unique_id=980138696]
+occluder = SubResource("OccluderPolygon2D_h2yge")
+
+[node name="Water" type="Node2D" parent="." unique_id=505545354]
+position = Vector2(568, 118)
+metadata/_edit_group_ = true
+
+[node name="particles" type="GPUParticles2D" parent="Water" unique_id=521380454]
+modulate = Color(9.62615e-07, 0.6176053, 0.61367226, 1)
+self_modulate = Color(0, 1, 1, 1)
+amount = 200
+texture = ExtResource("3_lquwl")
+lifetime = 10.0
+collision_base_size = 0.0
+process_material = SubResource("ParticleProcessMaterial_272bh")
